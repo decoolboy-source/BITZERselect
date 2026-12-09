@@ -19,7 +19,7 @@ hoặc nhà cung cấp trước khi chọn thiết bị cho dự án thực tế
 
 ## Sổ tay
 
-Tab **Sổ tay** (nút trên thanh đầu / thanh dưới, link thẳng `index.html#so-tay`): 7 thẻ song ngữ, tìm không dấu, lọc Cụm HyperPAC / Mô-đun IQ — đọc tên model,
+Tab **Sổ tay** (thanh tab trên PC / thanh dưới trên điện thoại, link thẳng `index.html#so-tay`): 7 thẻ song ngữ, tìm không dấu, lọc Cụm HyperPAC / Mô-đun IQ — đọc tên model,
 đặc điểm và tuỳ chọn, bảng thông số điện/dầu/bình chứa của 63 model, bố trí thiết bị, mô-đun bảo vệ
 IQ CM-RC-02 (đèn báo, mức cảnh báo, chức năng giám sát, khoá máy và reset).
 
@@ -34,8 +34,10 @@ index.html      Giao diện
 app.js          Logic tra cứu, giỏ báo giá, xuất phiếu
 data.json       Dữ liệu thiết bị của hãng — sửa/thêm model ở đây
 data-io.js      Xuất/Nhập dữ liệu JSON (chuẩn chung các app)
-nasa-ui.css     Giao diện CHUNG các app chọn thiết bị (giống hệt nhau giữa các app)
+nasa-ui.css     Giao diện CHUNG nasa-ui v2 (giống hệt nhau giữa các app)
+nasa-ui.js      JS CHUNG: giao diện sáng/tối, menu ⋯ (giống hệt nhau giữa các app)
 icons.js        Bộ icon CHUNG (trích từ Lucide, chạy offline)
+fonts/          Font Be Vietnam Pro (BVP, giấy phép OFL) — CHUNG
 style.css       Phần riêng của app
 handbook.js     Engine tab Sổ tay (giống hệt bản ở MYCOMselect)
 handbook-data.js Nội dung Sổ tay BITZER (song ngữ) — sửa/thêm thẻ ở đây
@@ -61,13 +63,20 @@ App chạy tại `/BITZERselect/` chung origin với site chính và các app kh
 
 - Service worker đăng ký tương đối `./sw.js`, scope `./`.
 - Cache tên `BITZERselect-v<số>`; khi kích hoạt chỉ xoá cache có tiền tố này.
-- Khoá localStorage có tiền tố `BITZERselect:`.
+- Khoá localStorage có tiền tố `BITZERselect:`. Riêng lựa chọn sáng/tối dùng khoá chung `nasa-ui:theme`
+  để mọi công cụ trên cùng origin theo một lựa chọn.
 - File xuất dữ liệu `BITZERselect_YYYYMMDD.json` (`app: "BITZERselect"`, `schemaVersion: 1`).
 
 Cập nhật: sửa code/dữ liệu, tăng `CACHE_NAME` trong `sw.js` và `BUILD_VERSION` trong
 `app.js`, push lên `main`. Dòng "build ..." cuối trang cho biết bản đang chạy.
 
 ## Lịch sử phiên bản
+
+### 2026-12-09.1 — `BITZERselect-v4`
+
+Áp dụng giao diện chung nasa-ui v2 (app thử đầu tiên): màu chủ đạo xanh chung cho mọi công cụ (màu đỏ nhóm máy nén
+chỉ còn ở ô icon), font Be Vietnam Pro tự host, chữ không nhỏ hơn 13px, thanh tab trên PC thay các nút trên thanh đầu,
+menu ⋯ (Giao diện theo máy/sáng/tối, Cài đặt app, Các công cụ khác).
 
 ### 2026-11-27.2 — `BITZERselect-v3`
 

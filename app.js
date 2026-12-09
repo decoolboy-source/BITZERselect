@@ -1,7 +1,7 @@
 /* [BITZERselect] localStorage dùng chung origin với các PWA khác: mọi khóa của app này có tiền tố "BITZERselect:". */
 
 // ===================== Build info =====================
-const BUILD_VERSION = "2026-11-27.2";
+const BUILD_VERSION = "2026-12-09.1";
 
 // ===================== i18n: UI strings =====================
 const UI = {
@@ -27,6 +27,11 @@ const UI = {
     reportDate: "Ngày lập báo cáo",
     offlineReady: "● Sẵn sàng offline",
     install: "Cài đặt app",
+    menuTheme: "Giao diện",
+    themeAuto: "Theo máy",
+    themeLight: "Sáng",
+    themeDark: "Tối",
+    menuTools: "Các công cụ khác",
     stepBrand: "Hãng sản xuất",
     chooseBrand: "— Chọn hãng —",
     allBrands: "Tất cả các hãng",
@@ -132,6 +137,11 @@ const UI = {
     reportDate: "Report date",
     offlineReady: "● Offline ready",
     install: "Install app",
+    menuTheme: "Appearance",
+    themeAuto: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
+    menuTools: "More tools",
     stepBrand: "Manufacturer",
     chooseBrand: "— Select brand —",
     allBrands: "All brands",
@@ -1044,25 +1054,28 @@ for (const f of COMMERCIAL_FIELDS) {
 }
 
 // ---- view toggling ----
-// Ba màn hình: tra cứu / sổ tay / báo cáo. Thanh dưới (điện thoại) và nút trên thanh đầu (PC) chuyển qua lại.
+// Ba màn hình: tra cứu / sổ tay / báo cáo. Thanh dưới (điện thoại) và thanh tab (PC) chuyển qua lại.
 function showView(name){
   const views = { lookup: "lookupView", hb: "hbView", report: "reportView" };
-  const navs = { lookup: "navHome", hb: "navHb", report: "navQuote" };
+  const navs = { lookup: ["navHome", "tabLookup"], hb: ["navHb", "tabHb"], report: ["navQuote", "tabReport"] };
   for (const k of Object.keys(views)) {
     document.getElementById(views[k]).hidden = k !== name;
-    const n = document.getElementById(navs[k]);
-    if (k === name) n.setAttribute("aria-current", "page"); else n.removeAttribute("aria-current");
+    for (const id of navs[k]) {
+      const n = document.getElementById(id);
+      if (k === name) n.setAttribute("aria-current", "page"); else n.removeAttribute("aria-current");
+    }
   }
   if (name === "report") renderCart();
   if (name === "hb") HB.render(LANG);
   window.scrollTo(0, 0);
 }
-document.getElementById("cartBtn").addEventListener("click", () => showView("report"));
+document.getElementById("tabReport").addEventListener("click", () => showView("report"));
+document.getElementById("tabLookup").addEventListener("click", () => showView("lookup"));
 document.getElementById("navQuote").addEventListener("click", () => showView("report"));
 document.getElementById("navHome").addEventListener("click", () => showView("lookup"));
 document.getElementById("homeBrand").addEventListener("click", () => showView("lookup"));
 document.getElementById("backToLookupBtn").addEventListener("click", () => showView("lookup"));
-document.getElementById("hbBtn").addEventListener("click", () => showView("hb"));
+document.getElementById("tabHb").addEventListener("click", () => showView("hb"));
 document.getElementById("navHb").addEventListener("click", () => showView("hb"));
 document.getElementById("backFromHbBtn").addEventListener("click", () => showView("lookup"));
 HB.init({ prefix: "BITZERselect:" });
