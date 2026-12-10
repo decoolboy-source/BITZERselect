@@ -1,5 +1,5 @@
 /* handbook.js — Engine tab "Sổ tay" (dùng chung được giữa các app chọn thiết bị).
-   Cần có trước: icons.js (uiIcon), handbook-data.js (HB_GROUPS, HB_CARDS, HB_MAINT; tuỳ chọn HB_THR, HB_COC).
+   Cần có trước: icons.js (uiIcon), handbook-data.js (HB_GROUPS, HB_CARDS, HB_MAINT; tùy chọn HB_THR, HB_COC).
    App gọi:  HB.init({ prefix: "MYCOMselect:" })  một lần,  HB.render(lang)  mỗi khi mở tab / đổi ngôn ngữ.
    Trang cần các phần tử: #hbSearch, #hbFilters, #hbCards, #hbCount. */
 const HB = (() => {

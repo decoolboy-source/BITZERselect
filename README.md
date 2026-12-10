@@ -1,6 +1,6 @@
 # BITZERselect — Chọn máy nén BITZER (PWA)
 
-Ứng dụng web (PWA) chọn máy nén lạnh BITZER (HyperPAC) theo nhiệt độ ngưng tụ / bay hơi, tra theo model hoặc theo công suất lạnh. Chạy **offline** sau lần mở đầu tiên, có giỏ chọn
+Ứng dụng web (PWA) chọn máy nén lạnh BITZER (HyperPAC) theo nhiệt độ ngưng tụ / bay hơi, tra theo model hoặc theo năng suất lạnh. Chạy **offline** sau lần mở đầu tiên, có giỏ chọn
 thiết bị và xuất phiếu yêu cầu báo giá (CSV / In-PDF / Word).
 
 - Địa chỉ: https://decoolboy-source.github.io/BITZERselect/
@@ -20,12 +20,12 @@ hoặc nhà cung cấp trước khi chọn thiết bị cho dự án thực tế
 ## Sổ tay
 
 Tab **Sổ tay** (thanh tab trên PC / thanh dưới trên điện thoại, link thẳng `index.html#so-tay`): 7 thẻ song ngữ, tìm không dấu, lọc Cụm HyperPAC / Mô-đun IQ — đọc tên model,
-đặc điểm và tuỳ chọn, bảng thông số điện/dầu/bình chứa của 63 model, bố trí thiết bị, mô-đun bảo vệ
-IQ CM-RC-02 (đèn báo, mức cảnh báo, chức năng giám sát, khoá máy và reset).
+đặc điểm và tùy chọn, bảng thông số điện/dầu/bình chứa của 63 model, bố trí thiết bị, mô-đun bảo vệ
+IQ CM-RC-02 (đèn báo, mức cảnh báo, chức năng giám sát, khóa máy và reset).
 
 Nguồn: BITZER AVP-103-1 (HyperPAC) và KT-240-3 (CM-RC-02). Bảng thông số giữ nguyên vài số thể
 tích quét trông sai trong tài liệu gốc, có đánh dấu (*).
-Khoá localStorage: `BITZERselect:hbChecks` (checklist).
+Khóa localStorage: `BITZERselect:hbChecks` (checklist).
 
 ## Cấu trúc thư mục
 
@@ -62,8 +62,8 @@ Repo GitHub `decoolboy-source/BITZERselect`, GitHub Pages từ nhánh `main`, th
 App chạy tại `/BITZERselect/` chung origin với site chính và các app khác, nên:
 
 - Service worker đăng ký tương đối `./sw.js`, scope `./`.
-- Cache tên `BITZERselect-v<số>`; khi kích hoạt chỉ xoá cache có tiền tố này.
-- Khoá localStorage có tiền tố `BITZERselect:`. Riêng lựa chọn sáng/tối dùng khoá chung `nasa-ui:theme`
+- Cache tên `BITZERselect-v<số>`; khi kích hoạt chỉ xóa cache có tiền tố này.
+- Khóa localStorage có tiền tố `BITZERselect:`. Riêng lựa chọn sáng/tối dùng khóa chung `nasa-ui:theme`
   để mọi công cụ trên cùng origin theo một lựa chọn.
 - File xuất dữ liệu `BITZERselect_YYYYMMDD.json` (`app: "BITZERselect"`, `schemaVersion: 1`).
 
@@ -90,5 +90,5 @@ Thêm tab **Sổ tay** (handbook.js + handbook-data.js), thanh dưới thành 3 
 
 ### 2026-11-26.1 — bản đầu `BITZERselect-v1`
 
-Tách từ MCselect: chỉ dữ liệu BITZER (HyperPAC), ẩn bước chọn hãng, đánh số lại các bước 1–5; khoá lưu trữ, cache,
+Tách từ MCselect: chỉ dữ liệu BITZER (HyperPAC), ẩn bước chọn hãng, đánh số lại các bước 1–5; khóa lưu trữ, cache,
 file xuất dữ liệu dùng tiền tố `BITZERselect`.
